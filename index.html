@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scan Facile">
+<title>Scan Facile</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script src="js/engine.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+</svg>
+
+<!-- Accueil -->
+<section class="screen" id="s-start">
+  <main class="scroll start">
+    <img class="logo" src="icons/icon.svg" alt="" width="88" height="88">
+    <h1>Scan Facile</h1>
+    <p class="lead">Prenez une feuille en photo. Elle sera redressée, prête à envoyer.</p>
+    <label class="btn big primary" for="camera"><svg class="i"><use href="#i-camera"/></svg><span>Prendre une photo</span></label>
+    <div class="tip">
+      <div class="tip-art" aria-hidden="true"><span></span></div>
+      <p>Posez la feuille sur une table foncée, avec de la lumière.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Photo</b> de la feuille</li>
+      <li><b>Garder</b> ou reprendre</li>
+      <li><b>Envoyer</b></li>
+    </ol>
+  </main>
+</section>
+
+<!-- Vérifier la page qui vient d'être prise (ou une page déjà gardée) -->
+<section class="screen" id="s-review" hidden>
+  <header class="bar"><h1 id="reviewTitle">Page 1</h1></header>
+  <main class="view"><canvas id="reviewCanvas" role="img" aria-label="La page redressée"></canvas></main>
+  <div class="actions">
+    <div class="row2">
+      <button class="btn outline" id="rvRotate"><svg class="i"><use href="#i-rotate"/></svg><span>Tourner</span></button>
+      <button class="btn outline" id="rvEdges"><svg class="i"><use href="#i-crop"/></svg><span>Bords</span></button>
+    </div>
+    <div class="stack" id="rvNew">
+      <button class="btn big primary" id="rvKeep"><svg class="i"><use href="#i-check"/></svg><span>Garder cette page</span></button>
+      <label class="btn soft" for="camera"><svg class="i"><use href="#i-redo"/></svg><span>Reprendre la photo</span></label>
+    </div>
+    <div class="stack" id="rvOld" hidden>
+      <button class="btn big primary" id="rvDone"><svg class="i"><use href="#i-check"/></svg><span>Retour aux pages</span></button>
+      <button class="btn soft danger" id="rvDelete"><svg class="i"><use href="#i-trash"/></svg><span>Supprimer cette page</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Ajuster les bords de la feuille -->
+<section class="screen" id="s-edges" hidden>
+  <header class="bar"><h1>Les bords de la feuille</h1></header>
+  <p class="hint" id="edgesHint">Faites glisser les ronds bleus sur les 4 coins de la feuille.</p>
+  <main class="stage" id="stage">
+    <canvas id="editCanvas"></canvas>
+    <canvas id="loupe" hidden></canvas>
+  </main>
+  <div class="actions">
+    <button class="btn big primary" id="edOk"><svg class="i"><use href="#i-check"/></svg><span>Valider</span></button>
+    <button class="btn soft" id="edCancel"><span>Annuler</span></button>
+  </div>
+</section>
+
+<!-- Page gardée : une autre page, ou terminé -->
+<section class="screen" id="s-next" hidden>
+  <main class="scroll next">
+    <div class="badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
+    <h1 id="nextTitle">Page 1 gardée</h1>
+    <p class="lead" id="nextLead">Y a-t-il une autre page&nbsp;?</p>
+    <div class="strip" id="nextStrip"></div>
+  </main>
+  <div class="actions">
+    <label class="btn big outline" for="camera"><svg class="i"><use href="#i-plus"/></svg><span>Ajouter une page</span></label>
+    <button class="btn big primary" id="nextDone"><svg class="i"><use href="#i-check"/></svg><span>Terminé</span></button>
+  </div>
+</section>
+
+<!-- Prêt à envoyer -->
+<section class="screen" id="s-doc" hidden>
+  <header class="bar"><h1>Prêt à envoyer</h1><p class="sub" id="docCount">1 page</p></header>
+  <main class="scroll doc">
+    <div class="grid" id="docGrid"></div>
+    <p class="note">Touchez une page pour la tourner, corriger ses bords ou la supprimer.</p>
+  </main>
+  <div class="actions">
+    <button class="btn big primary" id="docSend"><svg class="i"><use href="#i-send"/></svg><span>Envoyer</span></button>
+    <button class="btn outline" id="docKeep"><svg class="i"><use href="#i-save"/></svg><span>Garder sur mon téléphone</span></button>
+    <div class="row2">
+      <label class="btn soft small" for="camera"><svg class="i"><use href="#i-plus"/></svg><span>Ajouter une page</span></label>
+      <button class="btn soft small" id="docNew"><svg class="i"><use href="#i-new"/></svg><span>Nouveau document</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Question (confirmer une suppression, prévenir avant un téléchargement) -->
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetText">
+    <p id="sheetText"></p>
+    <button class="btn big" id="sheetYes"></button>
+    <button class="btn soft" id="sheetNo">Annuler</button>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden>
+  <div class="spinner" aria-hidden="true"></div>
+  <p id="busyText" role="status">Un instant…</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="camera" accept="image/*" capture="environment" class="hidden-input">
+</body>
+</html>
