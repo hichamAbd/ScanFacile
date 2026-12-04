@@ -1,6 +1,6 @@
 // Scan Facile works offline: every file is kept on the phone after the first visit.
 // Change CACHE (scanfacile-v1 -> v2...) whenever any file changes, and list new files in FILES.
-const CACHE = "scanfacile-v1";
+const CACHE = "scanfacile-v2";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "css/app.css", "js/engine.js", "js/app.js",

@@ -27,17 +27,10 @@
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></symbol>
-  <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
-  <symbol id="i-crop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
-  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></symbol>
-  <symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
 </svg>
 
-<!-- Accueil -->
+<!-- 1. Accueil -->
 <section class="screen" id="s-start">
   <main class="scroll start">
     <img class="logo" src="icons/icon.svg" alt="" width="88" height="88">
@@ -50,35 +43,15 @@
     </div>
     <ol class="steps">
       <li><b>Photo</b> de la feuille</li>
-      <li><b>Garder</b> ou reprendre</li>
+      <li><b>Bords</b> de la feuille</li>
       <li><b>Envoyer</b></li>
     </ol>
   </main>
 </section>
 
-<!-- Vérifier la page qui vient d'être prise (ou une page déjà gardée) -->
-<section class="screen" id="s-review" hidden>
-  <header class="bar"><h1 id="reviewTitle">Page 1</h1></header>
-  <main class="view"><canvas id="reviewCanvas" role="img" aria-label="La page redressée"></canvas></main>
-  <div class="actions">
-    <div class="row2">
-      <button class="btn outline" id="rvRotate"><svg class="i"><use href="#i-rotate"/></svg><span>Tourner</span></button>
-      <button class="btn outline" id="rvEdges"><svg class="i"><use href="#i-crop"/></svg><span>Bords</span></button>
-    </div>
-    <div class="stack" id="rvNew">
-      <button class="btn big primary" id="rvKeep"><svg class="i"><use href="#i-check"/></svg><span>Garder cette page</span></button>
-      <label class="btn soft" for="camera"><svg class="i"><use href="#i-redo"/></svg><span>Reprendre la photo</span></label>
-    </div>
-    <div class="stack" id="rvOld" hidden>
-      <button class="btn big primary" id="rvDone"><svg class="i"><use href="#i-check"/></svg><span>Retour aux pages</span></button>
-      <button class="btn soft danger" id="rvDelete"><svg class="i"><use href="#i-trash"/></svg><span>Supprimer cette page</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- Ajuster les bords de la feuille -->
+<!-- 2. Les bords : les ronds sont déjà placés, elle vérifie et valide -->
 <section class="screen" id="s-edges" hidden>
-  <header class="bar"><h1>Les bords de la feuille</h1></header>
+  <header class="bar"><h1>Vérifiez les bords</h1></header>
   <p class="hint" id="edgesHint">Faites glisser les ronds bleus sur les 4 coins de la feuille.</p>
   <main class="stage" id="stage">
     <canvas id="editCanvas"></canvas>
@@ -86,49 +59,19 @@
   </main>
   <div class="actions">
     <button class="btn big primary" id="edOk"><svg class="i"><use href="#i-check"/></svg><span>Valider</span></button>
-    <button class="btn soft" id="edCancel"><span>Annuler</span></button>
+    <label class="btn soft" for="camera"><svg class="i"><use href="#i-redo"/></svg><span>Reprendre la photo</span></label>
   </div>
 </section>
 
-<!-- Page gardée : une autre page, ou terminé -->
-<section class="screen" id="s-next" hidden>
-  <main class="scroll next">
-    <div class="badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
-    <h1 id="nextTitle">Page 1 gardée</h1>
-    <p class="lead" id="nextLead">Y a-t-il une autre page&nbsp;?</p>
-    <div class="strip" id="nextStrip"></div>
-  </main>
+<!-- 3. Envoyer -->
+<section class="screen" id="s-result" hidden>
+  <header class="bar"><h1>Votre page est prête</h1></header>
+  <main class="view"><canvas id="resultCanvas" role="img" aria-label="La page redressée"></canvas></main>
   <div class="actions">
-    <label class="btn big outline" for="camera"><svg class="i"><use href="#i-plus"/></svg><span>Ajouter une page</span></label>
-    <button class="btn big primary" id="nextDone"><svg class="i"><use href="#i-check"/></svg><span>Terminé</span></button>
+    <button class="btn big primary" id="send"><svg class="i"><use href="#i-send"/></svg><span>Envoyer</span></button>
+    <label class="btn soft" for="camera"><svg class="i"><use href="#i-redo"/></svg><span>Reprendre la photo</span></label>
   </div>
 </section>
-
-<!-- Prêt à envoyer -->
-<section class="screen" id="s-doc" hidden>
-  <header class="bar"><h1>Prêt à envoyer</h1><p class="sub" id="docCount">1 page</p></header>
-  <main class="scroll doc">
-    <div class="grid" id="docGrid"></div>
-    <p class="note">Touchez une page pour la tourner, corriger ses bords ou la supprimer.</p>
-  </main>
-  <div class="actions">
-    <button class="btn big primary" id="docSend"><svg class="i"><use href="#i-send"/></svg><span>Envoyer</span></button>
-    <button class="btn outline" id="docKeep"><svg class="i"><use href="#i-save"/></svg><span>Garder sur mon téléphone</span></button>
-    <div class="row2">
-      <label class="btn soft small" for="camera"><svg class="i"><use href="#i-plus"/></svg><span>Ajouter une page</span></label>
-      <button class="btn soft small" id="docNew"><svg class="i"><use href="#i-new"/></svg><span>Nouveau document</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- Question (confirmer une suppression, prévenir avant un téléchargement) -->
-<div class="sheet" id="sheet" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetText">
-    <p id="sheetText"></p>
-    <button class="btn big" id="sheetYes"></button>
-    <button class="btn soft" id="sheetNo">Annuler</button>
-  </div>
-</div>
 
 <div class="busy" id="busy" hidden>
   <div class="spinner" aria-hidden="true"></div>
