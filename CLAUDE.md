@@ -13,6 +13,7 @@ Décidé lors de l'entretien (3 déc. 2026), puis **simplifié à sa demande le 
 - **Pour qui** : sa mère. Téléphone Android. Français uniquement, vouvoiement.
 - **Trois écrans** :
   1. **Accueil** : un seul gros bouton « Prendre une photo » (ouvre l'appareil photo), une astuce (feuille sur une table foncée), les 3 étapes.
+     Sous le bouton, **seulement dans le navigateur** (jamais quand l'appli est ouverte depuis l'écran d'accueil) : une carte « Ajouter à l'écran d'accueil » (ajoutée à sa demande le 4 déc. 2026). Aucun site ne peut s'installer tout seul : dans Chrome, l'appli intercepte `beforeinstallprompt` et montre son propre gros bouton, puis Chrome demande « Installer » ; si elle refuse, une consigne (menu ⋮) s'affiche ; `appinstalled` → message « C'est fait » et la carte disparaît. Dans les autres navigateurs (Samsung Internet, Firefox, iPhone), sans l'évènement, une consigne s'affiche au bout de 3 s. Dans Chrome sans l'évènement (appli déjà installée), rien ne s'affiche.
   2. **« Vérifiez les bords »** : toujours affiché après la photo, avec les 4 ronds déjà placés sur la feuille par la détection automatique. Elle corrige si besoin, puis « Valider ». Si la feuille n'est pas trouvée, le texte le dit et les ronds sont au milieu. Seulement les 4 coins ; les plis détectés sont gardés tant qu'elle ne bouge aucun coin. Bouton secondaire « Reprendre la photo ».
   3. **« Votre page est prête »** : la page redressée, gros bouton « Envoyer » (menu de partage Android : WhatsApp, Gmail… ; une seule photo JPEG), bouton secondaire « Reprendre la photo ».
 - **Rendu** : la photo d'origine seulement (redressée et recadrée), aucun filtre, aucun réglage, pas de rotation.
@@ -38,7 +39,7 @@ Décidé lors de l'entretien (3 déc. 2026), puis **simplifié à sa demande le 
 - `css/app.css` : tout le style (couleurs en haut, mode sombre juste après).
 - `js/engine.js` : **copie** du moteur de Pocket Scanner (détection de la page, plis, redressement). Seules différences : la photo est passée en paramètre (`outputLayout(q, folds, largeur, hauteur)`, `warp(mise en page, ImageData)`) et pas de choix de format. Si la détection est améliorée dans Pocket Scanner, recopier ici les sections « Automatic page detection » et « Geometry: straighten » de son `index.html` en gardant ces adaptations.
 - `js/app.js` : les 3 étapes, l'éditeur des coins (celui de Pocket Scanner, simplifié, ronds plus grands), l'envoi, le bouton retour.
-- `sw.js` : hors ligne. **Changer `CACHE` (scanfacile-v2 → v3…) à chaque modification de fichier**, et ajouter tout nouveau fichier à `FILES`.
+- `sw.js` : hors ligne. **Changer `CACHE` (scanfacile-v3 → v4…) à chaque modification de fichier**, et ajouter tout nouveau fichier à `FILES`.
 - `fonts/` : Atkinson Hyperlegible 400 et 700, latin (licence OFL incluse).
 - `icons/` : icônes, générées par `node tools/make-icons.js icons` (Playwright).
 
@@ -50,4 +51,4 @@ L'appli figure sur son Shelf (dépôt `hichamAbd/Shelf`, `js/apps.js`). Si le no
 
 ## Tester
 
-Servir le dossier (`python3 -m http.server`) et l'ouvrir dans un navigateur sans tête, en émulation Android (Pixel 7), à 412, 360 et 320 px, en clair et en sombre, avec des images de test générées (jamais de vrais documents) : photo d'une feuille → bords déjà placés → Valider → Envoyer (simuler `navigator.share` : une seule photo) → bouton retour (page prête → bords → accueil, sans quitter) → Reprendre la photo → photo sans feuille (ronds à placer à la main) → sans menu de partage (téléchargement) → hors ligne.
+Servir le dossier (`python3 -m http.server`) et l'ouvrir dans un navigateur sans tête, en émulation Android (Pixel 7), à 412, 360 et 320 px, en clair et en sombre, avec des images de test générées (jamais de vrais documents) : photo d'une feuille → bords déjà placés → Valider → Envoyer (simuler `navigator.share` : une seule photo) → bouton retour (page prête → bords → accueil, sans quitter) → Reprendre la photo → photo sans feuille (ronds à placer à la main) → sans menu de partage (téléchargement) → hors ligne. Carte d'installation : simuler `beforeinstallprompt` (avec `prompt()` et `userChoice`) puis `appinstalled` ; refus ; agent Samsung Internet sans l'évènement (consigne après 3 s) ; `display-mode: standalone` (rien).

@@ -27,6 +27,7 @@
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M9.5 15.5h5"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
 </svg>
 
@@ -37,6 +38,12 @@
     <h1>Scan Facile</h1>
     <p class="lead">Prenez une feuille en photo. Elle sera redressée, prête à envoyer.</p>
     <label class="btn big primary" for="camera"><svg class="i"><use href="#i-camera"/></svg><span>Prendre une photo</span></label>
+    <!-- Seulement dans le navigateur, tant que l'appli n'est pas sur l'écran d'accueil -->
+    <div class="install" id="install" hidden>
+      <p>Gardez Scan Facile sur l'écran d'accueil de votre téléphone, comme une application.</p>
+      <button class="btn outline" id="installBtn" hidden><svg class="i"><use href="#i-home"/></svg><span>Ajouter à l'écran d'accueil</span></button>
+      <p class="install-help" id="installHelp" hidden></p>
+    </div>
     <div class="tip">
       <div class="tip-art" aria-hidden="true"><span></span></div>
       <p>Posez la feuille sur une table foncée, avec de la lumière.</p>

@@ -12,7 +12,7 @@ Le scanner de documents le plus simple possible, en français : on prend une feu
 
 ## L'installer sur un téléphone Android
 
-Ouvrir l'adresse dans Chrome, toucher le menu ⋮, puis **Ajouter à l'écran d'accueil** (ou **Installer l'application**).
+Ouvrir l'adresse dans Chrome : un bouton **Ajouter à l'écran d'accueil** apparaît sous « Prendre une photo ». Le toucher, puis **Installer**. (Sinon : menu ⋮, puis **Ajouter à l'écran d'accueil** ou **Installer l'application**.)
 
 ## Ce qu'elle garde
 

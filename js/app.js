@@ -256,6 +256,51 @@ $("#send").onclick = async () => {
 for (const ev of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
 document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
+/* ---------- Add to the home screen ----------
+   No website can install itself: she always confirms. In Chrome on Android the app
+   shows its own big button (instead of Chrome's small banner); she taps it, then
+   "Installer". Other browsers don't offer that, so a short instruction is shown.
+   Nothing is shown once the app runs from the home screen. */
+const ua = navigator.userAgent;
+const fromHomeScreen = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIPhone = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isChrome = /Chrome\//.test(ua) && !/SamsungBrowser|EdgA|Edg\/|OPR|YaBrowser|Firefox|FxiOS/.test(ua);
+let installEvent = null;
+function showInstall(mode, help) {
+  $("#install").hidden = !mode || fromHomeScreen();
+  $("#installBtn").hidden = mode !== "button";
+  $("#installHelp").hidden = mode !== "help";
+  if (help) $("#installHelp").textContent = help;
+}
+const HELP_CHROME = "Pour l'ajouter plus tard\u00a0: touchez le menu \u22ee en haut à droite, puis «\u00a0Ajouter à l'écran d'accueil\u00a0» (ou «\u00a0Installer l'application\u00a0»).";
+const HELP_OTHER = isIPhone
+  ? "Pour l'ajouter\u00a0: touchez le bouton Partager, puis «\u00a0Sur l'écran d'accueil\u00a0»."
+  : "Pour l'ajouter\u00a0: touchez le menu du navigateur (\u22ee ou \u2261), puis «\u00a0Ajouter à l'écran d'accueil\u00a0».";
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); // our own big button instead of Chrome's small banner
+  installEvent = e;
+  showInstall("button");
+});
+$("#installBtn").onclick = async () => {
+  const e = installEvent;
+  if (!e) return;
+  installEvent = null;
+  e.prompt();
+  const choice = await e.userChoice.catch(() => ({ outcome: "dismissed" }));
+  if (choice.outcome === "accepted") showInstall(null);
+  else showInstall("help", HELP_CHROME); // Chrome lets the app ask only once per visit
+};
+window.addEventListener("appinstalled", () => {
+  installEvent = null;
+  showInstall(null);
+  toast("C'est fait : Scan Facile est sur votre écran d'accueil.", 6000);
+});
+// Browsers without the button (Samsung Internet, Firefox, iPhone): after a moment,
+// show the instruction. In Chrome no event means the app is already installed.
+if (!fromHomeScreen() && !isChrome && matchMedia("(pointer: coarse)").matches) {
+  setTimeout(() => { if (!installEvent && !fromHomeScreen()) showInstall("help", HELP_OTHER); }, 3000);
+}
+
 /* ---------- Offline ---------- */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn(e));
 
